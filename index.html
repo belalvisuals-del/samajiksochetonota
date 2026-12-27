@@ -75,8 +75,8 @@
   --display:"Noto Sans Bengali","Ekushey Lal Sabuj Normal","Noto Serif Bengali",serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.78;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.78;overflow-x:hidden;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
 p{margin:0}
 a{color:inherit}
@@ -90,8 +90,6 @@ input{min-height:44px;font-family:var(--sans)}
 nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(12px);background:rgba(246,240,226,.82);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--pad);max-width:1240px;margin:0 auto}
 .logo{font-family:var(--serif);font-weight:900;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
-.logo .eye{width:30px;height:30px;border:2px solid var(--green);border-radius:50% 0 50% 0;transform:rotate(45deg);display:grid;place-items:center;flex:none}
-.logo .eye i{width:10px;height:10px;background:var(--brick);border-radius:50%;display:block}
 .nav-links{display:flex;gap:4px}
 .nav-links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:99px}
 .nav-links a:hover{background:var(--paper2)}
@@ -391,7 +389,6 @@ input[type="range"]{width:100%;accent-color:var(--green2);height:44px}
 :root{--navy:#0b1e33;--navy2:#081426;--cream:#f6f0e2;--orange:#f07d1a}
 nav{background:rgba(8,20,38,.86);border-bottom:1px solid rgba(246,240,226,.16)}
 .logo{color:var(--cream)}
-.logo .eye{border-color:var(--amber)}
 .nav-links a{color:rgba(246,240,226,.88)}
 .nav-links a:hover{background:rgba(246,240,226,.12);color:#fff}
 .hero-night{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:linear-gradient(180deg,#06101f 0%,#0b1e33 55%,#123a63 100%);color:var(--cream);padding-top:92px}
@@ -399,8 +396,6 @@ nav{background:rgba(8,20,38,.86);border-bottom:1px solid rgba(246,240,226,.16)}
 .hero-night-shade{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(180deg,transparent,rgba(6,16,31,.72) 55%,rgba(6,16,31,.94));pointer-events:none}
 .hero-night-in{position:relative;z-index:2;padding-bottom:30px}
 .brand-line{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.1em;font-size:14px;color:var(--amber)}
-.brand-line .eye{width:26px;height:26px;border:2px solid var(--amber);border-radius:50% 0 50% 0;transform:rotate(45deg);display:grid;place-items:center;flex:none}
-.brand-line .eye i{width:9px;height:9px;background:var(--orange);border-radius:50%;display:block}
 .hero-night h1{font-size:clamp(52px,12.5vw,150px);font-weight:900;line-height:1.05;color:#fbf6e7;margin-top:14px;text-shadow:0 2px 26px rgba(6,16,31,.75)}
 .hero-night h1 .accent{color:var(--orange)}
 .hero-sub2{font-family:var(--serif);font-size:clamp(23px,4.4vw,42px);font-weight:700;color:var(--amber);margin-top:8px}
@@ -749,6 +744,13 @@ footer .f-logo .brand-mark{width:54px;height:54px}
   .brand-line{font-size:15px;gap:8px}
   .brand-line .brand-mark{width:28px;height:28px}
 }
+/* ===== smooth native scrolling (no scroll-jacking) ===== */
+html,body{overscroll-behavior-y:auto}
+body{touch-action:pan-y pinch-zoom}
+video,canvas,img{touch-action:pan-y}
+.hero-video{pointer-events:none}
+section[id],header[id]{scroll-margin-top:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -774,7 +776,7 @@ footer .f-logo .brand-mark{width:54px;height:54px}
   <div class="hero-vid-shade"></div>
   <button class="hero-sound" id="heroSound" type="button" aria-pressed="false" aria-label="ভিডিওর শব্দ চালু বা বন্ধ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="snd-wave" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="snd-wave" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="snd-slash" d="m4 4 16 16"/></svg><span id="heroSoundText">শব্দ চালু করুন</span></button>
   <div class="wrap hero-night-in">
-    <p class="brand-line"><img class="brand-mark" src="assets/brand-icon.svg" alt="" width="96" height="96" aria-hidden="true">সামাজিক সচেতনতা · দেখো। বুঝো। বদলাও।</p>
+    <p class="brand-line"><img class="brand-mark" src="assets/brand-icon.svg" alt="" width="96" height="96" aria-hidden="true">সামাজিক সচেতনতা</p>
     <h1>থার্টি-ফার্স্ট নাইট<br><span class="accent">উদ্‌যাপন নয়।</span></h1>
     <p class="hero-sub2">এক রাতের শব্দ, সারারাতের কষ্ট</p>
     <p class="hero-lead">আতশবাজি আর ফানুসে পাখি মরে, মানুষ কষ্ট পায়, আগুন লাগে। এবার হোক <strong>শান্ত রাত</strong>।</p>
@@ -1211,7 +1213,7 @@ footer .f-logo .brand-mark{width:54px;height:54px}
     <div class="f-top">
       <div class="f-brand">
         <a class="f-logo" href="#top"><img class="brand-mark" src="assets/brand-icon.svg" alt="" width="96" height="96" aria-hidden="true"><span>সামাজিক সচেতনতা</span></a>
-        <p class="f-tag">দেখো। বুঝো। বদলাও।</p>
+        <p class="f-tag">এবার হোক শান্ত রাত</p>
         <p class="f-about">থার্টি-ফার্স্ট নাইটের আতশবাজি আর ফানুসে পাখি মরে, শিশু-বৃদ্ধ-রোগী কষ্ট পায়, আগুন লাগে। এই উদ্যোগের একটাই কথা — এবার হোক <strong>শান্ত রাত</strong>।</p>
       </div>
       <div class="f-links" role="navigation" aria-label="ওয়েবসাইটের অংশসমূহ">
@@ -1245,7 +1247,6 @@ footer .f-logo .brand-mark{width:54px;height:54px}
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/lenis.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1460,32 +1461,40 @@ function drawBrandMark(x,cx,cy,size,accent,ink){
   accent=accent||"#f0a04b";ink=ink||"#fbf6e7";
   x.save();x.translate(cx-size/2,cy-size/2);x.scale(size/96,size/96);
   x.lineCap="round";x.lineJoin="round";
-  var tile=x.createLinearGradient(8,4,88,92);
-  tile.addColorStop(0,"#16466e");tile.addColorStop(.52,"#071426");tile.addColorStop(1,"#0d5a50");
+  var tile=x.createLinearGradient(6,2,90,94);
+  tile.addColorStop(0,"#1b4f7a");tile.addColorStop(.52,"#071426");tile.addColorStop(1,"#0d5a50");
   x.shadowColor="rgba(0,0,0,.3)";x.shadowBlur=5;x.shadowOffsetY=2;
   x.fillStyle=tile;rrPath(x,3,3,90,90,25);x.fill();
   x.shadowColor="transparent";x.shadowBlur=0;x.shadowOffsetY=0;
-  var glow=x.createRadialGradient(48,56,4,48,56,52);
-  glow.addColorStop(0,"rgba(240,160,75,.28)");glow.addColorStop(1,"rgba(240,160,75,0)");
-  x.fillStyle=glow;rrPath(x,3,3,90,90,25);x.fill();
-  x.strokeStyle="rgba(251,246,231,.18)";x.lineWidth=1.5;
-  rrPath(x,5.5,5.5,85,85,22.5);x.stroke();
+  x.save();rrPath(x,3,3,90,90,25);x.clip();
+  var glow=x.createRadialGradient(40,40,4,40,40,52);
+  glow.addColorStop(0,"rgba(240,160,75,.32)");glow.addColorStop(1,"rgba(240,160,75,0)");
+  x.fillStyle=glow;x.fillRect(0,0,96,96);
   x.fillStyle=ink;
-  [[17,19,1.7,1],[28,12,1.2,.65],[38,20,1,.5],[66,49,2,1]].forEach(function(st){
+  [[15,17,1.8,1],[27,10,1.2,.65],[70,12,1.4,.8],[84,40,1.6,.9],[76,52,1.1,.55],[12,46,1.2,.5]].forEach(function(st){
     x.globalAlpha=st[3];x.beginPath();x.arc(st[0],st[1],st[2],0,6.29);x.fill();
   });
   x.globalAlpha=1;
-  x.strokeStyle=ink;x.lineWidth=4.2;
-  x.stroke(new Path2D("M53 24Q61 13 69 22Q76 12 84 16"));
-  var eye=x.createLinearGradient(12,34,84,82);
-  eye.addColorStop(0,"#fff7df");eye.addColorStop(.52,"#f0a04b");eye.addColorStop(1,accent);
-  x.fillStyle="rgba(251,246,231,.06)";x.strokeStyle=eye;x.lineWidth=5;
-  var eyePath=new Path2D("M11 58C25 41 37 33 48 33s23 8 37 25C71 75 59 83 48 83S25 75 11 58Z");
-  x.fill(eyePath);x.stroke(eyePath);
-  var moon=x.createLinearGradient(34,42,62,72);
-  moon.addColorStop(0,"#ffd98a");moon.addColorStop(1,accent);
-  x.fillStyle=moon;
-  x.fill(new Path2D("M47 42A15.5 15.5 0 1 0 63 61.4A12.7 12.7 0 1 1 47 42Z"));
+  /* crescent moon */
+  var moon=x.createLinearGradient(24,14,62,70);
+  moon.addColorStop(0,"#ffe3a1");moon.addColorStop(.55,"#f6b352");moon.addColorStop(1,accent);
+  x.fillStyle=moon;x.beginPath();
+  x.arc(39,42,27,0,6.29);x.arc(53,32,23,0,6.29);x.fill("evenodd");
+  /* flying bird */
+  x.strokeStyle=ink;x.lineWidth=4.6;
+  x.stroke(new Path2D("M52 30Q61 18 69 28Q76 17 86 21"));
+  /* quiet rooftops */
+  x.fillStyle="rgba(4,16,31,.92)";
+  x.fill(new Path2D("M0 96V78h13V70h12v6h11V66h14v10h12V71h13v7h21v18Z"));
+  x.beginPath();x.arc(48,66,7,Math.PI,0);x.closePath();x.fill();
+  rrPath(x,46.8,56,2.4,6,1.2);x.fill();
+  x.fillStyle="#f6b352";
+  [[8,83],[30,82],[45,82],[66,84],[84,84]].forEach(function(w){
+    rrPath(x,w[0],w[1],4,5,1);x.fill();
+  });
+  x.restore();
+  x.strokeStyle="rgba(251,246,231,.2)";x.lineWidth=1.5;
+  rrPath(x,5.5,5.5,85,85,22.5);x.stroke();
   x.restore();
 }
 function paintBadge(x,text,cy,accent,align){
@@ -1609,24 +1618,35 @@ function drawLineIcon(x,kind,cx,cy,s,color){
   x.restore();
 }
 
-/* ---------- smooth scroll + reveals ---------- */
-if(!reduced && window.Lenis){
-  var lenis = new Lenis({ duration:1.15, smoothWheel:true });
-  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
-  requestAnimationFrame(raf);
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener("click",function(e){
-      var el=document.querySelector(a.getAttribute("href"));
-      if(el){ e.preventDefault(); lenis.scrollTo(el,{offset:-64}); }
-    });
+/* ---------- smooth native scroll + reveals ----------
+   Native scrolling only: wheel, trackpad, touch swipe and keyboard all
+   use the browser's own smooth scrolling, so nothing can hijack or
+   block the scroll. Anchor links glide via CSS scroll-behavior +
+   scroll-padding-top (fixed-nav offset); reduced-motion gets instant. */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener("click",function(e){
+    var id=a.getAttribute("href");
+    if(id.length<2) return;
+    var el=document.querySelector(id);
+    if(!el) return;
+    e.preventDefault();
+    el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+    if(history.replaceState) history.replaceState(null,"",id);
   });
-}
+});
 if(!reduced && window.gsap && window.ScrollTrigger){
   gsap.registerPlugin(ScrollTrigger);
   gsap.utils.toArray(".reveal").forEach(function(el){
-    gsap.from(el,{y:36,opacity:0,duration:.9,ease:"power3.out",immediateRender:false,
-      scrollTrigger:{trigger:el,start:"top 88%"}});
+    gsap.from(el,{y:36,opacity:0,duration:.9,ease:"power3.out",immediateRender:false,clearProps:"transform,opacity",
+      scrollTrigger:{trigger:el,start:"top 92%",once:true}});
   });
+  /* safety: never leave content stranded invisible */
+  setTimeout(function(){
+    document.querySelectorAll(".reveal").forEach(function(el){
+      if(getComputedStyle(el).opacity==="0" && el.getBoundingClientRect().top<innerHeight)
+        gsap.to(el,{opacity:1,y:0,duration:.4,clearProps:"transform,opacity"});
+    });
+  },3500);
 }
 
 /* ---------- marquee ---------- */
@@ -1749,7 +1769,7 @@ function drawCard(){
   x.fillStyle=accent;
   x.fillText(s2,W/2-sw/2+x.measureText(s1).width,sloganY);
   x.shadowColor="transparent";x.shadowBlur=0;x.shadowOffsetY=0;
-  var brand="সামাজিক সচেতনতা · দেখো। বুঝো। বদলাও।";
+  var brand="সামাজিক সচেতনতা";
   x.font="700 "+Math.round(34*sc)+"px "+BODY_FONT;
   var bw=Math.min(x.measureText(brand).width,W-250);
   drawBrandMark(x,W/2-bw/2-36,brandY-12,48,accent,ink);
@@ -2852,7 +2872,7 @@ document.querySelectorAll(".tool-card").forEach(function(card){
       headline:document.getElementById("posterHeadline").value.trim()||"শান্ত রাত চাই",
       sub:document.getElementById("posterSub").value.trim(),
       org:document.getElementById("posterOrg").value.trim()||"সামাজিক সচেতনতা",
-      foot:document.getElementById("posterDate").value.trim()||"সামাজিক সচেতনতা · দেখো। বুঝো। বদলাও।",
+      foot:document.getElementById("posterDate").value.trim()||"সামাজিক সচেতনতা",
       layout:state.layout==="bottom"?"overlay":"panel",
       align:state.layout==="left"?"left":"center",
       headScale:state.size/100
@@ -3008,7 +3028,7 @@ document.querySelectorAll(".h3-card").forEach(function(card){
       tag:"থার্টি-ফার্স্ট নাইট সচেতনতা",
       headline:c.slogan,sub:c.sub,
       org:orgInput.value.trim(),
-      foot:"সামাজিক সচেতনতা · দেখো। বুঝো। বদলাও।"
+      foot:"সামাজিক সচেতনতা"
     });
   }
   var items=[];
@@ -3221,7 +3241,7 @@ document.querySelectorAll(".h3-card").forEach(function(card){
       x.fillStyle=ink;x.font="700 41px "+BODY_FONT;
       x.fillText(org,tx,orgY,maxW);
     }
-    var foot="সামাজিক সচেতনতা · দেখো। বুঝো। বদলাও।";
+    var foot="সামাজিক সচেতনতা";
     x.globalAlpha=easeOut((t-2.55)/.6);
     x.fillStyle=accent;x.font="700 33px "+BODY_FONT;
     var fw=Math.min(x.measureText(foot).width,maxW-58);
@@ -3352,7 +3372,7 @@ document.querySelectorAll(".h3-card").forEach(function(card){
         art:c.art,focusY:c.focusY,layout:c.layout,bg:c.bg,bg2:c.bg2,
         accent:c.accent,ink:c.ink,tag:"থার্টি-ফার্স্ট নাইট সচেতনতা",
         headline:c.slogan,sub:c.sub,org:orgInput.value.trim(),
-        foot:"সামাজিক সচেতনতা · দেখো। বুঝো। বদলাও।"
+        foot:"সামাজিক সচেতনতা"
       });
       return cv;
     });
@@ -3378,7 +3398,7 @@ document.querySelectorAll(".h3-card").forEach(function(card){
         x.fillStyle="#f0a04b";x.font="700 62px "+DISPLAY_FONT;
         x.fillText("এবার হোক শান্ত রাত",W/2,H*.55+104);
         x.fillStyle="rgba(251,246,231,.85)";x.font="500 40px "+BODY_FONT;
-        x.fillText("দেখো। বুঝো। বদলাও।",W/2,H*.55+190);
+        x.fillText("samajiksochetonota.vercel.app",W/2,H*.55+190);
         x.globalAlpha=1;
         for(var b=0;b<3;b++){
           var bx=-180+((et*420)+b*430)%(W+360);
