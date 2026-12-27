@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#071426">
-<link rel="icon" href="assets/brand-icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <link rel="canonical" href="https://samajiksochetonota.vercel.app/">
@@ -751,13 +751,22 @@ video,canvas,img{touch-action:pan-y}
 .hero-video{pointer-events:none}
 section[id],header[id]{scroll-margin-top:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ===== supplied emblem logo (globe + people + megaphone) ===== */
+.brand-mark{width:auto;height:40px;border-radius:0;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.brand-line .brand-mark{width:auto;height:36px}
+footer .f-logo .brand-mark{width:auto;height:58px}
+@media(max-width:560px){
+  .brand-mark{height:30px}
+  .brand-line .brand-mark{height:28px}
+  footer .f-logo .brand-mark{height:48px}
+}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="nav-in">
-    <a class="logo" href="#top"><img class="brand-mark" src="assets/brand-icon.svg" alt="" width="96" height="96" aria-hidden="true">সামাজিক সচেতনতা</a>
+    <a class="logo" href="#top"><img class="brand-mark" src="assets/brand-logo.png" alt="" width="680" height="557" aria-hidden="true">সামাজিক সচেতনতা</a>
     <div class="nav-links">
       <a href="#harm">কেন ক্ষতিকর</a>
       <a href="#campaign" class="hide-m">গল্প</a>
@@ -776,7 +785,7 @@ section[id],header[id]{scroll-margin-top:0}
   <div class="hero-vid-shade"></div>
   <button class="hero-sound" id="heroSound" type="button" aria-pressed="false" aria-label="ভিডিওর শব্দ চালু বা বন্ধ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="snd-wave" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="snd-wave" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="snd-slash" d="m4 4 16 16"/></svg><span id="heroSoundText">শব্দ চালু করুন</span></button>
   <div class="wrap hero-night-in">
-    <p class="brand-line"><img class="brand-mark" src="assets/brand-icon.svg" alt="" width="96" height="96" aria-hidden="true">সামাজিক সচেতনতা</p>
+    <p class="brand-line"><img class="brand-mark" src="assets/brand-logo.png" alt="" width="680" height="557" aria-hidden="true">সামাজিক সচেতনতা</p>
     <h1>থার্টি-ফার্স্ট নাইট<br><span class="accent">উদ্‌যাপন নয়।</span></h1>
     <p class="hero-sub2">এক রাতের শব্দ, সারারাতের কষ্ট</p>
     <p class="hero-lead">আতশবাজি আর ফানুসে পাখি মরে, মানুষ কষ্ট পায়, আগুন লাগে। এবার হোক <strong>শান্ত রাত</strong>।</p>
@@ -1212,7 +1221,7 @@ section[id],header[id]{scroll-margin-top:0}
   <div class="wrap f-in">
     <div class="f-top">
       <div class="f-brand">
-        <a class="f-logo" href="#top"><img class="brand-mark" src="assets/brand-icon.svg" alt="" width="96" height="96" aria-hidden="true"><span>সামাজিক সচেতনতা</span></a>
+        <a class="f-logo" href="#top"><img class="brand-mark" src="assets/brand-logo.png" alt="" width="680" height="557" aria-hidden="true"><span>সামাজিক সচেতনতা</span></a>
         <p class="f-tag">এবার হোক শান্ত রাত</p>
         <p class="f-about">থার্টি-ফার্স্ট নাইটের আতশবাজি আর ফানুসে পাখি মরে, শিশু-বৃদ্ধ-রোগী কষ্ট পায়, আগুন লাগে। এই উদ্যোগের একটাই কথা — এবার হোক <strong>শান্ত রাত</strong>।</p>
       </div>
@@ -1279,7 +1288,7 @@ function applyCardFont(mode){
   DISPLAY_FONT=FONT_STACKS[mode].d;
   BODY_FONT=FONT_STACKS[mode].b;
 }
-var ART_SRC={bird:"assets/art-bird.jpg",nest:"assets/art-nest.jpg",sound:"assets/art-sound.jpg",lantern:"assets/art-lantern.jpg",mosque:"assets/art-mosque.jpg",fireworks:"assets/art-fireworks.jpg",baby:"assets/art-baby.jpg",elder:"assets/art-elder.jpg",student:"assets/art-student.jpg",rooftop:"assets/art-rooftop.jpg"};
+var ART_SRC={logo:"assets/brand-logo.png",bird:"assets/art-bird.jpg",nest:"assets/art-nest.jpg",sound:"assets/art-sound.jpg",lantern:"assets/art-lantern.jpg",mosque:"assets/art-mosque.jpg",fireworks:"assets/art-fireworks.jpg",baby:"assets/art-baby.jpg",elder:"assets/art-elder.jpg",student:"assets/art-student.jpg",rooftop:"assets/art-rooftop.jpg"};
 var ART={},artRedraws=[];
 var artReady=Promise.all(Object.keys(ART_SRC).map(function(k){
   return new Promise(function(res){
@@ -1458,58 +1467,42 @@ function wrapCanvas(x,text,maxW){
   return lines;
 }
 function drawBrandMark(x,cx,cy,size,accent,ink){
-  accent=accent||"#f0a04b";ink=ink||"#fbf6e7";
-  x.save();x.translate(cx-size/2,cy-size/2);x.scale(size/96,size/96);
-  x.lineCap="round";x.lineJoin="round";
-  var tile=x.createLinearGradient(6,2,90,94);
-  tile.addColorStop(0,"#1b4f7a");tile.addColorStop(.52,"#071426");tile.addColorStop(1,"#0d5a50");
-  x.shadowColor="rgba(0,0,0,.3)";x.shadowBlur=5;x.shadowOffsetY=2;
-  x.fillStyle=tile;rrPath(x,3,3,90,90,25);x.fill();
-  x.shadowColor="transparent";x.shadowBlur=0;x.shadowOffsetY=0;
-  x.save();rrPath(x,3,3,90,90,25);x.clip();
-  var glow=x.createRadialGradient(40,40,4,40,40,52);
-  glow.addColorStop(0,"rgba(240,160,75,.32)");glow.addColorStop(1,"rgba(240,160,75,0)");
-  x.fillStyle=glow;x.fillRect(0,0,96,96);
-  x.fillStyle=ink;
-  [[15,17,1.8,1],[27,10,1.2,.65],[70,12,1.4,.8],[84,40,1.6,.9],[76,52,1.1,.55],[12,46,1.2,.5]].forEach(function(st){
-    x.globalAlpha=st[3];x.beginPath();x.arc(st[0],st[1],st[2],0,6.29);x.fill();
+  /* supplied emblem: globe + three people + amber megaphone (transparent PNG) */
+  var h=size,w=size*1.22,img=ART.logo;
+  if(img&&img.width){
+    x.save();
+    x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=Math.max(2,size*.06);x.shadowOffsetY=Math.max(1,size*.03);
+    x.drawImage(img,cx-w/2,cy-h/2,w,h);
+    x.restore();
+    return;
+  }
+  /* fallback while the logo loads: simple amber megaphone */
+  accent=accent||"#f0a04b";
+  x.save();x.translate(cx,cy);x.scale(size/96,size/96);
+  x.fillStyle=accent;x.strokeStyle=accent;x.lineCap="round";
+  x.beginPath();x.moveTo(-30,-8);x.lineTo(18,-30);x.lineTo(18,30);x.lineTo(-30,10);x.closePath();x.fill();
+  x.fillRect(-38,-10,10,22);
+  x.lineWidth=7;
+  [[30,-26,44,-36],[34,0,50,0],[30,26,44,36]].forEach(function(r){
+    x.beginPath();x.moveTo(r[0],r[1]);x.lineTo(r[2],r[3]);x.stroke();
   });
-  x.globalAlpha=1;
-  /* crescent moon */
-  var moon=x.createLinearGradient(24,14,62,70);
-  moon.addColorStop(0,"#ffe3a1");moon.addColorStop(.55,"#f6b352");moon.addColorStop(1,accent);
-  x.fillStyle=moon;x.beginPath();
-  x.arc(39,42,27,0,6.29);x.arc(53,32,23,0,6.29);x.fill("evenodd");
-  /* flying bird */
-  x.strokeStyle=ink;x.lineWidth=4.6;
-  x.stroke(new Path2D("M52 30Q61 18 69 28Q76 17 86 21"));
-  /* quiet rooftops */
-  x.fillStyle="rgba(4,16,31,.92)";
-  x.fill(new Path2D("M0 96V78h13V70h12v6h11V66h14v10h12V71h13v7h21v18Z"));
-  x.beginPath();x.arc(48,66,7,Math.PI,0);x.closePath();x.fill();
-  rrPath(x,46.8,56,2.4,6,1.2);x.fill();
-  x.fillStyle="#f6b352";
-  [[8,83],[30,82],[45,82],[66,84],[84,84]].forEach(function(w){
-    rrPath(x,w[0],w[1],4,5,1);x.fill();
-  });
-  x.restore();
-  x.strokeStyle="rgba(251,246,231,.2)";x.lineWidth=1.5;
-  rrPath(x,5.5,5.5,85,85,22.5);x.stroke();
   x.restore();
 }
-function paintBadge(x,text,cy,accent,align){
+function paintBadge(x,text,cy,accent,align,scale){
+  scale=scale||1;
   x.save();
-  x.font="700 33px "+BODY_FONT;
+  x.font="700 "+Math.round(36*scale)+"px "+BODY_FONT;
   var tw=x.measureText(text).width;
-  var w=Math.min(820,tw+118),h=64;
-  var left=align==="left"?78:(1080-w)/2;
-  x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=18;x.shadowOffsetY=6;
-  x.fillStyle="rgba(4,14,26,.55)";rrPath(x,left,cy-h/2,w,h,32);x.fill();x.restore();
-  /* crescent icon */
-  x.fillStyle=accent;x.beginPath();
-  x.arc(left+42,cy,15,0,6.29);x.arc(left+49,cy-6,12.5,0,6.29);x.fill("evenodd");
+  var w=Math.min(900,tw+Math.round(178*scale)),h=Math.round(72*scale);
+  var left=align==="left"?84:(1080-w)/2;
+  x.save();x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=20;x.shadowOffsetY=7;
+  x.fillStyle="rgba(4,14,26,.86)";rrPath(x,left,cy-h/2,w,h,h/2);x.fill();x.restore();
+  x.strokeStyle="rgba(251,246,231,.3)";x.lineWidth=1.6;
+  rrPath(x,left+1,cy-h/2+1,w-2,h-2,h/2-1);x.stroke();
+  /* emblem logo at the left of the badge */
+  drawBrandMark(x,left+Math.round(50*scale),cy,Math.round(50*scale),accent,"#fbf6e7");
   x.fillStyle="#fbf6e7";x.textAlign="left";x.textBaseline="middle";
-  x.fillText(text,left+70,cy+2,w-92);
+  x.fillText(text,left+Math.round(96*scale),cy+2,w-Math.round(122*scale));
   x.restore();
 }
 function paintPoster(x,W,H,o){
@@ -1535,21 +1528,24 @@ function paintPoster(x,W,H,o){
     shade.addColorStop(.56,hexA(bg,.58));shade.addColorStop(.78,hexA(bg,.92));shade.addColorStop(1,hexA(bg,.98));
     x.fillStyle=shade;x.fillRect(0,0,W,H);
   }
-  if(o.tag&&!o.hideText) paintBadge(x,o.tag,94,accent,o.align);
+  var topShade=x.createLinearGradient(0,0,0,220);
+  topShade.addColorStop(0,"rgba(4,14,26,.55)");topShade.addColorStop(1,"rgba(4,14,26,0)");
+  x.fillStyle=topShade;x.fillRect(0,0,W,220);
+  if(o.tag&&!o.hideText) paintBadge(x,o.tag,96,accent,o.align);
   if(o.hideText) return;
   var left=o.align==="left";
   var tx=left?84:W/2,maxW=W-176;
   x.textAlign=left?"left":"center";x.textBaseline="alphabetic";
   /* measure from the bottom up so nothing overlaps */
-  var footY=H-74;
-  var orgY=o.org?footY-60:footY;
+  var footY=H-70;
+  var orgY=o.org?footY-66:footY;
   var subSize=41;
   x.font="500 "+subSize+"px "+BODY_FONT;
   var subLines=o.sub?wrapCanvas(x,o.sub,maxW-24):[];
   while(subLines.length>3&&subSize>32){subSize-=2;x.font="500 "+subSize+"px "+BODY_FONT;subLines=wrapCanvas(x,o.sub,maxW-24);}
   subLines=subLines.slice(0,3);
   var subLH=subSize*1.52;
-  var subLastY=(o.org?orgY:footY)-108;
+  var subLastY=(o.org?orgY:footY)-116;
   var subFirstY=subLastY-(subLines.length-1)*subLH;
   var headSize=Math.round((panel?104:110)*(o.headScale||1));
   x.font="700 "+headSize+"px "+DISPLAY_FONT;
@@ -1579,12 +1575,12 @@ function paintPoster(x,W,H,o){
     x.fillText(o.org,tx,orgY,maxW);
   }
   if(o.foot){
-    x.fillStyle=accent;x.font="700 33px "+BODY_FONT;
+    x.fillStyle=accent;x.font="700 36px "+BODY_FONT;
     if(o.foot.indexOf("সামাজিক সচেতনতা")===0){
-      var fw=Math.min(x.measureText(o.foot).width,maxW-58);
-      var fx=left?tx+58:tx-fw/2+29;
-      drawBrandMark(x,fx-34,footY-12,46,accent,ink);
-      x.textAlign="left";x.fillText(o.foot,fx,footY,maxW-58);x.textAlign=left?"left":"center";
+      var fw=Math.min(x.measureText(o.foot).width,maxW-82);
+      var fx=left?tx+82:tx-fw/2+41;
+      drawBrandMark(x,fx-41,footY-13,52,accent,ink);
+      x.textAlign="left";x.fillText(o.foot,fx,footY,maxW-82);x.textAlign=left?"left":"center";
     }else{
       x.fillText(o.foot,tx,footY,maxW);
     }
@@ -1634,19 +1630,20 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
     if(history.replaceState) history.replaceState(null,"",id);
   });
 });
-if(!reduced && window.gsap && window.ScrollTrigger){
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.utils.toArray(".reveal").forEach(function(el){
-    gsap.from(el,{y:36,opacity:0,duration:.9,ease:"power3.out",immediateRender:false,clearProps:"transform,opacity",
-      scrollTrigger:{trigger:el,start:"top 92%",once:true}});
-  });
-  /* safety: never leave content stranded invisible */
-  setTimeout(function(){
-    document.querySelectorAll(".reveal").forEach(function(el){
-      if(getComputedStyle(el).opacity==="0" && el.getBoundingClientRect().top<innerHeight)
-        gsap.to(el,{opacity:1,y:0,duration:.4,clearProps:"transform,opacity"});
+/* reveal on entry via IntersectionObserver + WAAPI: content is visible by
+   default, so a fast anchor jump can never strand it invisible */
+if(!reduced && "IntersectionObserver" in window){
+  var revealIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        revealIO.unobserve(en.target);
+        en.target.animate(
+          [{opacity:0,transform:"translateY(28px)"},{opacity:1,transform:"none"}],
+          {duration:750,easing:"cubic-bezier(.22,1,.36,1)"});
+      }
     });
-  },3500);
+  },{rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll(".reveal").forEach(function(el){ revealIO.observe(el); });
 }
 
 /* ---------- marquee ---------- */
@@ -1697,15 +1694,15 @@ function drawCard(){
   var W=1080,H=c.height;
   var th=cardThemes[cardThemeName]||cardThemes.navy;
   var bg=th.bg,accent=th.accent,ink="#fbf6e7";
-  var sc=Math.min(1.04,Math.max(.8,H/1350));
+  var sc=H/1350;
   var g=x.createLinearGradient(0,0,0,H);
   g.addColorStop(0,th.bg2);g.addColorStop(.45,bg);g.addColorStop(1,bg);
   x.fillStyle=g;x.fillRect(0,0,W,H);
-  /* vertical rhythm, bottom-anchored so every ratio stays balanced */
-  var sloganY=H-Math.round(118*sc),brandY=H-Math.round(58*sc);
-  var rowH=Math.round(100*sc),gap=Math.round(22*sc);
-  var rowsTop=sloganY-Math.round(64*sc)-3*rowH-2*gap;
-  var introY=rowsTop-Math.round(40*sc),nameY=introY-Math.round(62*sc);
+  /* balanced spacing: badge 56-128, name 672, intro 724, rows 756-1106,
+     slogan 1196, brand 1272, bottom padding ~65 (at 1080x1350) */
+  var nameY=Math.round(672*sc),introY=Math.round(724*sc);
+  var rowsTop=Math.round(756*sc),rowH=Math.round(106*sc),gap=Math.round(20*sc);
+  var sloganY=Math.round(1196*sc),brandY=Math.round(1272*sc);
   if(cardLayoutName==="overlay"){
     if(!drawCover(x,ART.bird,0,0,W,H,.04)) paintNightBackdrop(x,W,H,bg,th.bg2,accent,ink,97);
     var shade=x.createLinearGradient(0,0,0,H);
@@ -1717,50 +1714,55 @@ function drawCard(){
     x.fillStyle=shade;x.fillRect(0,0,W,H);
   }else if(cardLayoutName==="minimal"){
     paintNightBackdrop(x,W,H,bg,th.bg2,accent,ink,97);
-    paintCrescent(x,W-196,222,72,"#f6e7bd");
-    paintBranch(x,W/2,nameY-Math.round(196*sc),.95*sc,"#2f7a4d",false);
-    paintDetailedBird(x,W/2,nameY-Math.round(292*sc),.82*sc,"#2e5f7a","#f3e2c2",accent,{sleeping:true});
+    paintCrescent(x,W-196,Math.round(238*sc),Math.round(68*sc),"#f6e7bd");
+    paintBranch(x,W/2,nameY-Math.round(178*sc),.95*sc,"#2f7a4d",false);
+    paintDetailedBird(x,W/2,nameY-Math.round(278*sc),.82*sc,"#2e5f7a","#f3e2c2",accent,{sleeping:true});
   }else{
-    if(!drawCover(x,ART.bird,0,0,W,nameY+110,0)) paintNightBackdrop(x,W,nameY,bg,th.bg2,accent,ink,97);
-    var fade=x.createLinearGradient(0,nameY-Math.round(310*sc),0,nameY+Math.round(36*sc));
-    fade.addColorStop(0,hexA(bg,0));fade.addColorStop(.55,hexA(bg,.78));fade.addColorStop(1,hexA(bg,1));
-    x.fillStyle=fade;x.fillRect(0,nameY-Math.round(310*sc),W,H-nameY+Math.round(310*sc));
+    if(!drawCover(x,ART.bird,0,0,W,nameY+Math.round(30*sc),0)) paintNightBackdrop(x,W,nameY,bg,th.bg2,accent,ink,97);
+    var fade=x.createLinearGradient(0,nameY-Math.round(282*sc),0,nameY-Math.round(54*sc));
+    fade.addColorStop(0,hexA(bg,0));fade.addColorStop(.55,hexA(bg,.8));fade.addColorStop(1,hexA(bg,1));
+    x.fillStyle=fade;x.fillRect(0,nameY-Math.round(282*sc),W,H-nameY+Math.round(282*sc));
     var glow=x.createRadialGradient(W/2,nameY-30,20,W/2,nameY-30,W*.66);
     glow.addColorStop(0,hexA(accent,.15));glow.addColorStop(1,hexA(accent,0));
     x.fillStyle=glow;x.fillRect(0,nameY-Math.round(190*sc),W,Math.round(420*sc));
   }
-  paintBadge(x,"থার্টি-ফার্স্ট নাইট · আমার অঙ্গীকার",94,accent,"center");
+  var topShade2=x.createLinearGradient(0,0,0,Math.round(215*sc));
+  topShade2.addColorStop(0,"rgba(4,14,26,.55)");topShade2.addColorStop(1,"rgba(4,14,26,0)");
+  x.fillStyle=topShade2;x.fillRect(0,0,W,Math.round(215*sc));
+  paintBadge(x,"থার্টি-ফার্স্ট নাইট · আমার অঙ্গীকার",Math.round(92*sc),accent,"center",sc);
   var name=document.getElementById("nameInput").value.trim()||"আপনার নাম";
   x.textAlign="center";x.textBaseline="alphabetic";
-  var nameSize=Math.round(108*sc);
+  var nameSize=Math.round(110*sc);
   x.font="700 "+nameSize+"px "+DISPLAY_FONT;
-  while(x.measureText(name).width>W-210&&nameSize>54){nameSize-=6;x.font="700 "+nameSize+"px "+DISPLAY_FONT;}
+  while(x.measureText(name).width>W-168&&nameSize>54){nameSize-=6;x.font="700 "+nameSize+"px "+DISPLAY_FONT;}
   x.fillStyle=ink;
   x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=22;x.shadowOffsetY=6;
   x.fillText(name,W/2,nameY);
   x.shadowColor="transparent";x.shadowBlur=0;x.shadowOffsetY=0;
-  x.fillStyle="rgba(251,246,231,.9)";x.font="500 "+Math.round(40*sc)+"px "+BODY_FONT;
+  x.fillStyle="rgba(251,246,231,.9)";x.font="500 "+Math.round(42*sc)+"px "+BODY_FONT;
   x.fillText("এই রাতে আমি অঙ্গীকার করছি —",W/2,introY);
   var defaults=["আতশবাজি ফোটাব না","ফানুস ওড়াব না","প্রতিবেশীর ঘুম ভাঙাব না"];
   var list=picked.length?picked.slice(0,3):defaults;
   while(list.length<3)list.push(defaults[list.length]);
   list.forEach(function(pl,i2){
     var y=rowsTop+i2*(rowH+gap);
-    var rowG=x.createLinearGradient(96,y,W-96,y+rowH);
+    var rowG=x.createLinearGradient(84,y,W-84,y+rowH);
     rowG.addColorStop(0,"rgba(255,255,255,.14)");rowG.addColorStop(1,"rgba(255,255,255,.045)");
-    x.fillStyle=rowG;rrPath(x,96,y,W-192,rowH,28);x.fill();
-    x.fillStyle=hexA(accent,.18);x.beginPath();x.arc(168,y+rowH/2,41*sc,0,6.29);x.fill();
-    drawLineIcon(x,i2,168,y+rowH/2,.78*sc,accent);
+    x.fillStyle=rowG;rrPath(x,84,y,W-168,rowH,Math.round(30*sc));x.fill();
+    x.strokeStyle="rgba(251,246,231,.1)";x.lineWidth=1.4;
+    rrPath(x,85,y+1,W-170,rowH-2,Math.round(30*sc));x.stroke();
+    x.fillStyle=hexA(accent,.18);x.beginPath();x.arc(158,y+rowH/2,39*sc,0,6.29);x.fill();
+    drawLineIcon(x,i2,158,y+rowH/2,.8*sc,accent);
     x.textAlign="left";x.textBaseline="middle";x.fillStyle=ink;
     var fs=Math.round(46*sc);x.font="600 "+fs+"px "+BODY_FONT;
-    while(x.measureText(pl).width>W-400&&fs>32){fs-=2;x.font="600 "+fs+"px "+BODY_FONT;}
-    x.fillText(pl,238,y+rowH/2+2,W-400);
-    x.fillStyle=accent;x.font="700 "+Math.round(34*sc)+"px "+BODY_FONT;x.textAlign="right";
-    x.fillText(bn(i2+1),W-138,y+rowH/2+2);
+    while(x.measureText(pl).width>W-404&&fs>30){fs-=2;x.font="600 "+fs+"px "+BODY_FONT;}
+    x.fillText(pl,232,y+rowH/2+2,W-404);
+    x.fillStyle=accent;x.font="700 "+Math.round(36*sc)+"px "+BODY_FONT;x.textAlign="right";
+    x.fillText(bn(i2+1),W-118,y+rowH/2+2);
     x.textBaseline="alphabetic";
   });
   x.textAlign="center";x.fillStyle=ink;
-  x.font="700 "+Math.round(72*sc)+"px "+DISPLAY_FONT;
+  x.font="700 "+Math.round(76*sc)+"px "+DISPLAY_FONT;
   x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=16;x.shadowOffsetY=4;
   var s1="শব্দ নয়, ",s2="শান্তি চাই।";
   var sw=x.measureText(s1).width+x.measureText(s2).width;
@@ -1770,11 +1772,13 @@ function drawCard(){
   x.fillText(s2,W/2-sw/2+x.measureText(s1).width,sloganY);
   x.shadowColor="transparent";x.shadowBlur=0;x.shadowOffsetY=0;
   var brand="সামাজিক সচেতনতা";
-  x.font="700 "+Math.round(34*sc)+"px "+BODY_FONT;
-  var bw=Math.min(x.measureText(brand).width,W-250);
-  drawBrandMark(x,W/2-bw/2-36,brandY-12,48,accent,ink);
-  x.textAlign="left";x.fillStyle="rgba(251,246,231,.82)";
-  x.fillText(brand,W/2-bw/2+2,brandY,W-250);
+  x.font="700 "+Math.round(38*sc)+"px "+BODY_FONT;
+  var bw=Math.min(x.measureText(brand).width,W-260);
+  var logoW=Math.round(66*sc),brandGap=Math.round(16*sc);
+  var brandX=W/2-(logoW+brandGap+bw)/2;
+  drawBrandMark(x,brandX+logoW/2,brandY-Math.round(14*sc),Math.round(54*sc),accent,ink);
+  x.textAlign="left";x.fillStyle="rgba(251,246,231,.88)";
+  x.fillText(brand,brandX+logoW+brandGap,brandY,W-260);
   x.textAlign="center";
 }
 ensureDisplayFont().then(drawCard);
@@ -3195,18 +3199,18 @@ document.querySelectorAll(".h3-card").forEach(function(card){
     var org=orgInput.value.trim();
     x.save();
     x.globalAlpha=easeOut(t/.6);
-    paintBadge(x,"থার্টি-ফার্স্ট নাইট সচেতনতা",94,accent,"center");
+    paintBadge(x,"থার্টি-ফার্স্ট নাইট সচেতনতা",96,accent,"center");
     x.restore();
     var tx=W/2,maxW=W-176;
     x.textAlign="center";x.textBaseline="alphabetic";
-    var footY=H-74,orgY=org?footY-60:footY;
+    var footY=H-70,orgY=org?footY-66:footY;
     var subSize=41;
     x.font="500 "+subSize+"px "+BODY_FONT;
     var subLines=wrapCanvas(x,c.sub,maxW-24);
     while(subLines.length>3&&subSize>32){subSize-=2;x.font="500 "+subSize+"px "+BODY_FONT;subLines=wrapCanvas(x,c.sub,maxW-24);}
     subLines=subLines.slice(0,3);
     var subLH=subSize*1.52;
-    var subLastY=(org?orgY:footY)-108;
+    var subLastY=(org?orgY:footY)-116;
     var subFirstY=subLastY-(subLines.length-1)*subLH;
     var artH=H>=1440?724:(H>1200?676:548);
     var headSize=panel?104:110;
@@ -3243,10 +3247,10 @@ document.querySelectorAll(".h3-card").forEach(function(card){
     }
     var foot="সামাজিক সচেতনতা";
     x.globalAlpha=easeOut((t-2.55)/.6);
-    x.fillStyle=accent;x.font="700 33px "+BODY_FONT;
-    var fw=Math.min(x.measureText(foot).width,maxW-58);
-    drawBrandMark(x,tx-fw/2-5,footY-12,46,accent,ink);
-    x.textAlign="left";x.fillText(foot,tx-fw/2+29,footY,maxW-58);
+    x.fillStyle=accent;x.font="700 36px "+BODY_FONT;
+    var fw=Math.min(x.measureText(foot).width,maxW-82);
+    drawBrandMark(x,tx-fw/2,footY-13,52,accent,ink);
+    x.textAlign="left";x.fillText(foot,tx-fw/2+41,footY,maxW-82);
     x.globalAlpha=1;x.textAlign="center";
     /* gentle loop fade */
     var fadeA=0;
@@ -3391,7 +3395,7 @@ document.querySelectorAll(".h3-card").forEach(function(card){
           x.beginPath();x.arc(rnd()*W,rnd()*H*.7,.9+rnd()*2,0,6.29);x.fill();
         }
         x.globalAlpha=easeOut(et/.7);
-        drawBrandMark(x,W/2,H*.36,220,"#f0a04b","#fbf6e7");
+        drawBrandMark(x,W/2,H*.35,252,"#f0a04b","#fbf6e7");
         x.textAlign="center";
         x.fillStyle="#fbf6e7";x.font="700 104px "+DISPLAY_FONT;
         x.fillText("সামাজিক সচেতনতা",W/2,H*.55,W-150);
